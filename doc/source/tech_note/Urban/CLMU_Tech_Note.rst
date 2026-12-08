@@ -125,7 +125,7 @@ To accomodate the transient urban datasets developed above, dynamic urban capabi
 Atmospheric Coupling
 ~~~~~~~~~~~~~~~~~~~~
 
-The atmospheric model within CCSM requires fluxes of sensible and latent heat and momentum between the surface and lowest atmospheric model level as well as emitted longwave and reflected shortwave radiation (:numref:`Figure schematic of urban and atmospheric model coupling`). These must be provided at a time step that resolves the diurnal cycle. The vertical spatial domain of the urban model extends from the top of the urban canopy layer (UCL) down to the depth of zero vertical heat flux in the ground (:ref:`Oke 1987 <oke1987>`). The current state of the atmosphere and downwelling fluxes (:numref:`table-atm-input`) at a given time step is used to force the urban model. The urban model provides fluxes that are area-averaged with other land cover (e.g., forests, cropland) if present within the grid cell. The area-averaged fluxes (:numref:`table-atm-output`) are used as lower boundary conditions by the atmospheric model. Note that the albedos sent to the atmosphere are for the solar zenith angle at the next time step but with surface conditions from the current time step.
+The atmospheric model within CESM requires fluxes of sensible and latent heat and momentum between the surface and lowest atmospheric model level as well as emitted longwave and reflected shortwave radiation (:numref:`Figure schematic of urban and atmospheric model coupling`). These must be provided at a time step that resolves the diurnal cycle. The vertical spatial domain of the urban model extends from the top of the urban canopy layer (UCL) down to the depth of zero vertical heat flux in the ground (:ref:`Oke 1987 <oke1987>`). The current state of the atmosphere and downwelling fluxes (:numref:`table-atm-input`) at a given time step is used to force the urban model. The urban model provides fluxes that are area-averaged with other land cover (e.g., forests, cropland) if present within the grid cell. The area-averaged fluxes (:numref:`table-atm-output`) are used as lower boundary conditions by the atmospheric model. Note that the albedos sent to the atmosphere are for the solar zenith angle at the next time step but with surface conditions from the current time step.
 
 .. list-table:: Atmospheric input to urban model
    :widths: auto
@@ -467,7 +467,7 @@ As described in section :numref:`sec-overview_history`, the model requires urban
 Physical Constants
 ~~~~~~~~~~~~~~~~~~
 
-Physical constants, shared by all of the components in the CCSM, are presented in :numref:`table-physical-constants`. Not all constants are necessarily used by the urban model.
+Physical constants, shared by all of the components in the CESM, are presented in :numref:`table-physical-constants`. Not all constants are necessarily used by the urban model.
 
 .. list-table:: Physical constants
    :widths: auto
@@ -1928,9 +1928,7 @@ The net radiation for the urban canopy (:math:`\overrightarrow{S} - \overrightar
 
 where :math:`H` is the sensible heat flux (W m\ :sup:`-2`), :math:`E` is the water vapor flux (kg m\ :sup:`-2` s\ :sup:`-1`), :math:`G` is the ground heat flux, and :math:`\lambda` is the latent heat of vaporization (or sublimation). The urban surfaces have unique radiative, thermal and hydrologic properties and environments. Thus, their sensible and latent heat fluxes are likely to be very different from each other. For example, the pervious road may have significant latent heat flux compared to the walls, which are assumed to be hydrologically inactive. Thus, the fluxes from individual urban surfaces must be modeled separately. However, CLM directly interacts with the atmospheric model at only the lowest atmospheric layer, which is well above the roof level of the urban model at the horizontal scales to be modeled. As a consequence, fluxes from individual urban surfaces must be combined to obtain the total sensible and latent heat flux to be provided to the atmospheric model. Allowing the urban surface fluxes to interact with each other through a bulk urban air mass is an acceptable approach analogous to the simulation of vegetated canopy fluxes (:numref:`fig-sensible-latent-heat-schematic`). This also allows for the solution of UCL air temperature and humidity, which are of interest in many applications. The approach shown in :numref:`fig-sensible-latent-heat-schematic` is slightly different from that of :ref:`Masson (2000) <masson2000>` in that here, fluxes from the roof interact directly with the UCL air whereas in :ref:`Masson (2000) <masson2000>` the roof and urban canyon are modeled as two independent sources of heat and moisture fluxes to the atmosphere. Here, we assume that the actual roofs are at various heights in the UCL and hence interact directly with the well-mixed UCL air.
 
-.. figure:: image11.jpeg
-   :width: 5.62in
-   :height: 7.5in
+.. figure:: urban_canyon_fluxes.png
    :name: fig-sensible-latent-heat-schematic
 
    Schematic diagram of sensible and latent heat fluxes for the urban canopy.
@@ -2513,7 +2511,7 @@ where :math:`H` is sensible heat flux (W m\ :sup:`-2`) and :math:`T_{g}` is the 
 
 In :ref:`Oleson et al. (2008b) <olesonetal2008b>`, an additional heat flux :math:`H_{wasteheat}`, the sensible heat flux from waste heat generated by space heating and air conditioning, was included in Equations :eq:`eq-0523`-:eq:`eq-0240` *.* However, if this flux is large enough, the numerical solution may become unstable because the canopy air has no heat capacity and the heat capacities of the roofs and walls are relatively small. Instead, this heat flux is added to the net heat flux for the canyon floor (:numref:`sec-numerical-solution`).
 
-equation :eq:`eq-0240` can be solved for the UCL air temperature as
+Equation :eq:`eq-0240` can be solved for the UCL air temperature as
 
 
 
