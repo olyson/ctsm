@@ -450,7 +450,7 @@ As described in section :numref:`sec-overview_history`, the model requires urban
      - :math:`\% sand,\% clay`
      - %
    * - Grid cell latitude and longitude
-     - :math:`\varphi,\theta`
+     - :math:`\phi,\theta`
      - degrees
 
 
@@ -1919,14 +1919,14 @@ The formulation for solar zenith angle is thoroughly documented in section :numr
 Heat and Momentum Fluxes
 ========================
 
-The net radiation for the urban canopy (:math:`\overrightarrow{S} - \overrightarrow{L}`, where :math:`\overrightarrow{S}` is the net solar radiation absorbed by the urban canopy (:numref:`sec-absorbed-and-reflected-solar-radiatio`) and :math:`\overrightarrow{L}` is the net longwave radiation (:numref:`sec-absorbed-reflected-and-emitted-longwave`)) must be balanced by the sum of the turbulent and ground (storage) heat fluxes as
+The net radiation for the urban canopy (:math:`\overrightarrow{S} - \overrightarrow{L}`, where :math:`\overrightarrow{S}` is the net solar radiation absorbed by the urban canopy (:numref:`sec-absorbed-and-reflected-solar-radiatio`) and :math:`\overrightarrow{L}` is the net longwave radiation (:numref:`sec-absorbed-reflected-and-emitted-longwave`)) must be balanced by the sum of the turbulent and ground (storage) heat fluxes (n the absence of anthropogenic heat fluxes) as
 
 .. math::
    :label: eq-0180
 
    \overrightarrow{S} - \overrightarrow{L} = H + \lambda E + G
 
-where :math:`H` is the sensible heat flux (W m\ :sup:`-2`), :math:`E` is the water vapor flux (kg m\ :sup:`-2` s\ :sup:`-1`), :math:`G` is the ground heat flux, and :math:`\lambda` is the latent heat of vaporization (or sublimation). The urban surfaces have unique radiative, thermal and hydrologic properties and environments. Thus, their sensible and latent heat fluxes are likely to be very different from each other. For example, the pervious road may have significant latent heat flux compared to the walls, which are assumed to be hydrologically inactive. Thus, the fluxes from individual urban surfaces must be modeled separately. However, CLM directly interacts with the atmospheric model at only the lowest atmospheric layer, which is well above the roof level of the urban model at the horizontal scales to be modeled. As a consequence, fluxes from individual urban surfaces must be combined to obtain the total sensible and latent heat flux to be provided to the atmospheric model. Allowing the urban surface fluxes to interact with each other through a bulk urban air mass is an acceptable approach analogous to the simulation of vegetated canopy fluxes (:numref:`fig-sensible-latent-heat-schematic`). This also allows for the solution of UCL air temperature and humidity, which are of interest in many applications. The approach shown in :numref:`fig-sensible-latent-heat-schematic` is slightly different from that of :ref:`Masson (2000) <masson2000>` in that here, fluxes from the roof interact directly with the UCL air whereas in :ref:`Masson (2000) <masson2000>` the roof and urban canyon are modeled as two independent sources of heat and moisture fluxes to the atmosphere. Here, we assume that the actual roofs are at various heights in the UCL and hence interact directly with the well-mixed UCL air.
+where :math:`H` is the sensible heat flux (W m\ :sup:`-2`), :math:`E` is the water vapor flux (kg m\ :sup:`-2` s\ :sup:`-1`), :math:`G` is the ground heat flux, and :math:`\lambda` is the latent heat of vaporization (or sublimation). The urban surfaces have unique radiative, thermal, and hydrologic properties and environments. Thus, their sensible and latent heat fluxes are likely to be very different from each other. For example, the pervious road may have significant latent heat flux compared to the walls, which are assumed to be hydrologically inactive. The fluxes from individual urban surfaces must be modeled separately. However, CLM directly interacts with the atmospheric model at only the lowest atmospheric layer, which is well above the roof level of the urban model at the horizontal scales to be modeled. As a consequence, fluxes from individual urban surfaces must be combined to obtain the total sensible and latent heat flux to be provided to the atmospheric model. Allowing the urban surface fluxes to interact with each other through a bulk urban air mass is an acceptable approach analogous to the simulation of vegetated canopy fluxes (:numref:`fig-sensible-latent-heat-schematic`). This also allows for the solution of UCL air temperature and humidity, which are of interest in many applications. The approach shown in :numref:`fig-sensible-latent-heat-schematic` is slightly different from that of :ref:`Masson (2000) <masson2000>` in that here, fluxes from the roof interact directly with the UCL air whereas in :ref:`Masson (2000) <masson2000>` the roof and urban canyon are modeled as two independent sources of heat and moisture fluxes to the atmosphere. Here, we assume that the actual roofs are at various heights in the UCL and hence interact directly with the well-mixed UCL air.
 
 .. figure:: urban_canyon_fluxes.png
    :name: fig-sensible-latent-heat-schematic
@@ -1974,7 +1974,7 @@ Likewise, :math:`\theta_{s}` and :math:`q_{s}` are defined at heights :math:`z_{
 
    \theta_{atm} = T_{atm} + \Gamma_{d}z_{atm,h}
 
-where :math:`T_{atm}` is the air temperature (K) at height :math:`z_{atm,h}` and :math:`\Gamma_{d} = 0.0098` K m\ :sup:`-1` is the negative of the dry adiabatic lapse rate [this expression is first-order equivalent to :math:`\theta_{atm} = T_{atm}\left( \frac{P_{srf}}{P_{atm}} \right)^{\frac{R_{da}}{C_{p}}}` (:ref:`Stull 1988 <stull1988>`), where :math:`P_{srf}` is the surface pressure (Pa), :math:`P_{atm}` is the atmospheric pressure (Pa), and :math:`R_{da}` is the gas constant for dry air (J kg\ :sup:`-1` K\ :sup:`-1`) (:numref:`table-physical-constants`)]. By definition, :math:`\theta_{s} = T_{s}`. The density of moist air (kg m\ :sup:`-3`) is
+where :math:`T_{atm}` is the air temperature (K) at height :math:`z_{atm,h}` and :math:`\Gamma_{d} = 0.0098` K m\ :sup:`-1` is the negative of the dry adiabatic lapse rate [this expression is first-order equivalent to :math:`\theta_{atm} = T_{atm}\left( P_{srf}/P_{atm} \right)^{R_{da}/C_{p}}` (:ref:`Stull 1988 <stull1988>`), where :math:`P_{srf}` is the surface pressure (Pa), :math:`P_{atm}` is the atmospheric pressure (Pa), and :math:`R_{da}` is the gas constant for dry air (J kg\ :sup:`-1` K\ :sup:`-1`) (:numref:`table-physical-constants`)]. By definition, :math:`\theta_{s} = T_{s}`. The density of moist air (kg m\ :sup:`-3`) is
 
 .. math::
    :label: eq-0188
@@ -1993,29 +1993,29 @@ where the atmospheric vapor pressure :math:`e_{atm}` (Pa) is derived from the at
 Monin-Obukhov Similarity Theory
 -------------------------------
 
-The surface vertical kinematic fluxes of momentum :math:`\overline{u^{'}w^{'}}` and :math:`\overline{v^{'}w^{'}}` (m\ :sup:`2` s\ :sup:`-2`), sensible heat :math:`\overline{\theta^{'}w^{'}}` (K m s\ :sup:`-1`), and latent heat :math:`\overline{q^{'}w^{'}}` (kg kg\ :sup:`-1` m s\ :sup:`-1`), where :math:`u^{'}`, :math:`v^{'}`, :math:`w^{'}`, :math:`\theta^{'}`, and :math:`q^{'}` are zonal horizontal wind, meridional horizontal wind, vertical velocity, potential temperature, and specific humidity turbulent fluctuations about the mean, are defined from Monin-Obukhov similarity applied to the surface layer. This theory states that when scaled appropriately, the dimensionless mean horizontal wind speed, mean potential temperature, and mean specific humidity profile gradients depend on unique functions of :math:`\zeta = \frac{z - d}{L}` (:ref:`Zeng et al. 1998 <Zengetal1998>`) as
+The surface vertical kinematic fluxes of momentum :math:`\overline{u'w'}` and :math:`\overline{v'w'}` (m\ :sup:`2` s\ :sup:`-2`), sensible heat :math:`\overline{\theta'w'}` (K m s\ :sup:`-1`), and latent heat :math:`\overline{q'w'}` (kg kg\ :sup:`-1` m s\ :sup:`-1`), where :math:`u'`, :math:`v'`, :math:`w'`, :math:`\theta'`, and :math:`q'` are zonal horizontal wind, meridional horizontal wind, vertical velocity, potential temperature, and specific humidity turbulent fluctuations about the mean, are defined from Monin-Obukhov similarity applied to the surface layer. This theory states that when scaled appropriately, the dimensionless mean horizontal wind speed, mean potential temperature, and mean specific humidity profile gradients depend on unique functions of :math:`\zeta = \frac{z - d}{L}` (:ref:`Zeng et al. 1998 <Zengetal1998>`) as
 
 .. math::
    :label: eq-0190
 
-   \frac{k(z - d)}{u_{*}}\frac{\partial|u|}{\partial z} = \varphi_{m}(\zeta)
+   \frac{k(z - d)}{u_{*}}\frac{\partial|u|}{\partial z} = \phi_{m}(\zeta)
 
 .. math::
    :label: eq-0191
 
-   \frac{k(z - d)}{\theta_{*}}\frac{\partial\theta}{\partial z} = \varphi_{h}(\zeta)
+   \frac{k(z - d)}{\theta_{*}}\frac{\partial\theta}{\partial z} = \phi_{h}(\zeta)
 
 .. math::
    :label: eq-0192
 
-   \frac{k(z - d)}{q_{*}}\frac{\partial q}{\partial z} = \varphi_{w}(\zeta)
+   \frac{k(z - d)}{q_{*}}\frac{\partial q}{\partial z} = \phi_{w}(\zeta)
 
-where :math:`z` is height in the surface layer (m), :math:`d` is the displacement height (m), :math:`L` is the Monin-Obukhov length scale (m) that accounts for buoyancy effects resulting from vertical density gradients (i.e., the atmospheric stability), k is the von Karman constant (:numref:`table-physical-constants`), and :math:`|u|` is the atmospheric wind speed (m s\ :sup:`-1`). :math:`\varphi_{m}`, :math:`\varphi_{h}`, and :math:`\varphi_{w}` are universal (over any surface) similarity functions of :math:`\zeta` that relate the constant fluxes of momentum, sensible heat, and latent heat to the mean profile gradients of :math:`|u|`, :math:`\theta`, and :math:`q` in the surface layer. In neutral conditions, :math:`\varphi_{m} = \varphi_{h} = \varphi_{w} = 1`. The velocity (i.e., friction velocity) :math:`u_{*}` (m s\ :sup:`-1`), temperature :math:`\theta_{*}` (K), and moisture :math:`q_{*}` (kg kg\ :sup:`-1`) scales are
+where :math:`z` is height in the surface layer (m), :math:`d` is the displacement height (m), :math:`L` is the Monin-Obukhov length scale (m) that accounts for buoyancy effects resulting from vertical density gradients (i.e., the atmospheric stability), k is the von Karman constant (:numref:`table-physical-constants`), and :math:`|u|` is the atmospheric wind speed (m s\ :sup:`-1`). :math:`\phi_{m}`, :math:`\phi_{h}`, and :math:`\phi_{w}` are universal (over any surface) similarity functions of :math:`\zeta` that relate the constant fluxes of momentum, sensible heat, and latent heat to the mean profile gradients of :math:`|u|`, :math:`\theta`, and :math:`q` in the surface layer. In neutral conditions, :math:`\phi_{m} = \phi_{h} = \phi_{w} = 1`. The velocity (i.e., friction velocity) :math:`u_{*}` (m s\ :sup:`-1`), temperature :math:`\theta_{*}` (K), and moisture :math:`q_{*}` (kg kg\ :sup:`-1`) scales are
 
 .. math::
    :label: eq-0193
 
-   u_{*}^{2} = \sqrt{\left( \overline{u^{'}w^{'}} \right)^{2} + \left( \overline{v^{'}w^{'}} \right)^{2}} = \frac{|\tau|}{\rho_{atm}}
+   u_{*}^{2} = \sqrt{\left( \overline{u'w'} \right)^{2} + \left( \overline{v'w'} \right)^{2}} = \frac{|\tau|}{\rho_{atm}}
 
 .. math::
    :label: eq-0194
@@ -2045,7 +2045,7 @@ where :math:`g` is the acceleration of gravity (m s\ :sup:`-2`) (:numref:`table-
 
 where :math:`\overline{\theta_{atm}}` is the atmospheric potential temperature.
 
-Following :ref:`Panofsky and Dutton (1984) <PanofskyDutton1984>`, the differential equations for :math:`\varphi_{m}(\zeta)`, :math:`\varphi_{h}(\zeta)`, and :math:`\varphi_{w}(\zeta)` can be integrated formally without commitment to their exact forms. Integration between two arbitrary heights in the surface layer :math:`z_{2}` and :math:`z_{1}` (:math:`z_{2} > z_{1}`) with horizontal winds :math:`|u|_{1}` and :math:`|u|_{2}`, potential temperatures :math:`\theta_{1}` and :math:`\theta_{2}`, and specific humidities :math:`q_{1}` and :math:`q_{2}` results in
+Following :ref:`Panofsky and Dutton (1984) <PanofskyDutton1984>`, the differential equations for :math:`\phi_{m}(\zeta)`, :math:`\phi_{h}(\zeta)`, and :math:`\phi_{w}(\zeta)` can be integrated formally without commitment to their exact forms. Integration between two arbitrary heights in the surface layer :math:`z_{2}` and :math:`z_{1}` (:math:`z_{2} > z_{1}`) with horizontal winds :math:`|u|_{1}` and :math:`|u|_{2}`, potential temperatures :math:`\theta_{1}` and :math:`\theta_{2}`, and specific humidities :math:`q_{1}` and :math:`q_{2}` results in
 
 .. math::
    :label: eq-0198
@@ -2067,17 +2067,17 @@ The functions :math:`\psi_{m}(\zeta)`, :math:`\psi_{h}(\zeta)`, and :math:`\psi_
 .. math::
    :label: eq-0201
 
-   \psi_{m}(\zeta) = \int_{\frac{z_{0m}}{L}}^{\zeta}{\frac{\left\lbrack 1 - \varphi_{m}(x) \right\rbrack}{x}dx}
+   \psi_{m}(\zeta) = \int_{z_{0m}/{L}}^{\zeta}{\frac{\left\lbrack 1 - \phi_{m}(x) \right\rbrack}{x}dx}
 
 .. math::
    :label: eq-0202
 
-   \psi_{h}(\zeta) = \int_{\frac{z_{0h}}{L}}^{\zeta}{\frac{\left\lbrack 1 - \varphi_{h}(x) \right\rbrack}{x}dx}
+   \psi_{h}(\zeta) = \int_{z_{0h}/{L}}^{\zeta}{\frac{\left\lbrack 1 - \phi_{h}(x) \right\rbrack}{x}dx}
 
 .. math::
    :label: eq-0203
 
-   \psi_{w}(\zeta) = \int_{\frac{z_{0w}}{L}}^{\zeta}{\frac{\left\lbrack 1 - \varphi_{w}(x) \right\rbrack}{x}dx}
+   \psi_{w}(\zeta) = \int_{z_{0w}/{L}}^{\zeta}{\frac{\left\lbrack 1 - \phi_{w}(x) \right\rbrack}{x}dx}
 
 where :math:`z_{0m}`, :math:`z_{0h}`, and :math:`z_{0w}` are the roughness lengths (m) for momentum, sensible heat, and water vapor, respectively.
 
@@ -2124,8 +2124,11 @@ The constraint :math:`V_{a} \geq 1` is required simply for numerical reasons to 
 .. math::
    :label: eq-0041
 
-   U_{c} = 0 \zeta \geq 0 (\text{stable})
-   U_{c} = \beta w_{*} \zeta < 0 (\text{unstable})
+   U_{c} = 
+   \begin{cases}
+   0 & \zeta \geq 0 \text{ (stable)} \\
+   \beta w_{*} & \zeta < 0 \text{ (unstable)}
+   \end{cases}
 
 
 
@@ -2134,7 +2137,7 @@ where :math:`w_{*}` is the convective velocity scale
 .. math::
    :label: eq-0522
 
-   w_{*} = \left( \frac{- gu_{*}\theta_{v*}z_{i}}{\overline{\theta_{v,atm}}} \right)^{\frac{1}{3}}
+   w_{*} = \left( \frac{- gu_{*}\theta_{v*}z_{i}}{\overline{\theta_{v,atm}}} \right)^{1/3}
 
 :math:`z_{i} = 1000` is the convective boundary layer height (m), and :math:`\beta = 1`.
 
@@ -2143,9 +2146,9 @@ The momentum flux gradient relations are (:ref:`Zeng et al. 1998 <Zengetal1998>`
 .. math::
    :label: eq-0042
 
-   \varphi_{m}(\zeta) = \begin{cases}
-   0.7k^{\frac{2}{3}}( - \zeta)^{\frac{1}{3}} & \text{for }\zeta < - 1.574\ (\text{very unstable}) \\
-   (1 - 16\zeta)^{- \frac{1}{4}} & \text{for -1.574} \leq \zeta < 0\ (\text{unstable}) \\
+   \phi_{m}(\zeta) = \begin{cases}
+   0.7k^{2/3}( - \zeta)^{1/3} & \text{for }\zeta < - 1.574\ (\text{very unstable}) \\
+   (1 - 16\zeta)^{- 1/4} & \text{for -1.574} \leq \zeta < 0\ (\text{unstable}) \\
    1 + 5\zeta & \text{for }0 \leq \zeta \leq 1\ (\text{stable}) \\
    5 + \zeta & \text{for }\zeta\text{>1 }(\text{very stable})
    \end{cases}
@@ -2155,21 +2158,21 @@ The sensible and latent heat flux gradient relations are (:ref:`Zeng et al. 1998
 .. math::
    :label: eq-0044
 
-   \varphi_{h}(\zeta) = \varphi_{w}(\zeta) = \begin{cases}
-   0.9k^{\frac{4}{3}}( - \zeta)^{\frac{- 1}{3}} & \text{for }\zeta < - 0.465\ (\text{very unstable}) \\
-   (1 - 16\zeta)^{- \frac{1}{2}} & \text{for -0.465} \leq \zeta < 0\ (\text{unstable}) \\
+   \phi_{h}(\zeta) = \phi_{w}(\zeta) = \begin{cases}
+   0.9k^{4/3}( - \zeta)^{- 1/3} & \text{for }\zeta < - 0.465\ (\text{very unstable}) \\
+   (1 - 16\zeta)^{- 1/2} & \text{for -0.465} \leq \zeta < 0\ (\text{unstable}) \\
    1 + 5\zeta & \text{for }0 \leq \zeta \leq 1\ (\text{stable}) \\
    5 + \zeta & \text{for }\zeta\text{>1 }(\text{very stable})
    \end{cases}
 
-To ensure continuous functions of :math:`\varphi_{m}(\zeta)`, :math:`\varphi_{h}(\zeta)`, and :math:`\varphi_{w}(\zeta)`, the simplest approach (i.e., without considering any transition regimes) is to match the relations for very unstable and unstable conditions at :math:`\zeta_{m} = - 1.574` for :math:`\varphi_{m}(\zeta)` and :math:`\zeta_{h} = \zeta_{w} = - 0.465` for :math:`\varphi_{h}(\zeta) = \varphi_{w}(\zeta)` (:ref:`Zeng et al. 1998 <Zengetal1998>`). The flux gradient relations can be integrated to yield wind profiles for the following conditions:
+To ensure continuous functions of :math:`\phi_{m}(\zeta)`, :math:`\phi_{h}(\zeta)`, and :math:`\phi_{w}(\zeta)`, the simplest approach (i.e., without considering any transition regimes) is to match the relations for very unstable and unstable conditions at :math:`\zeta_{m} = - 1.574` for :math:`\phi_{m}(\zeta)` and :math:`\zeta_{h} = \zeta_{w} = - 0.465` for :math:`\phi_{h}(\zeta) = \phi_{w}(\zeta)` (:ref:`Zeng et al. 1998 <Zengetal1998>`). The flux gradient relations can be integrated to yield wind profiles for the following conditions:
 
 Very unstable :math:`(\zeta < - 1.574)`
 
 .. math::
    :label: eq-0208
 
-   V_{a} = \frac{u_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{m}L}{z_{0m}} - \psi_{m}\left( \zeta_{m} \right) \right\rbrack + 1.14\left\lbrack ( - \zeta)^{\frac{1}{3}} - \left( - \zeta_{m} \right)^{\frac{1}{3}} \right\rbrack + \psi_{m}\left( \frac{z_{0m}}{L} \right) \right\}
+   V_{a} = \frac{u_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{m}L}{z_{0m}} - \psi_{m}\left( \zeta_{m} \right) \right\rbrack + 1.14\left\lbrack ( - \zeta)^{1/3} - \left( - \zeta_{m} \right)^{1/3} \right\rbrack + \psi_{m}\left( \frac{z_{0m}}{L} \right) \right\}
 
 Unstable :math:`( - 1.574 \leq \zeta < 0)`
 
@@ -2199,7 +2202,7 @@ where
 
    \psi_{m}(\zeta) = 2\ln\left( \frac{1 + x}{2} \right) + \ln\left( \frac{1 + x^{2}}{2} \right) - 2\tan^{- 1}x + \frac{\pi}{2}
 
-and :math:`x = (1 - 16\zeta)^{\frac{1}{4}}`.
+and :math:`x = (1 - 16\zeta)^{1/4}`.
 
 The potential temperature profiles are:
 
@@ -2208,7 +2211,7 @@ Very unstable :math:`(\zeta < - 0.465)`
 .. math::
    :label: eq-0213
 
-   \theta_{atm} - \theta_{s} = \frac{\theta_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{h}L}{z_{0h}} - \psi_{h}\left( \zeta_{h} \right) \right\rbrack + 0.8\left\lbrack \left( - \zeta_{h} \right)^{\frac{- 1}{3}} - ( - \zeta)^{\frac{- 1}{3}} \right\rbrack + \psi_{h}\left( \frac{z_{0h}}{L} \right) \right\}
+   \theta_{atm} - \theta_{s} = \frac{\theta_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{h}L}{z_{0h}} - \psi_{h}\left( \zeta_{h} \right) \right\rbrack + 0.8\left\lbrack \left( - \zeta_{h} \right)^{- 1/3} - ( - \zeta)^{- 1/3} \right\rbrack + \psi_{h}\left( \frac{z_{0h}}{L} \right) \right\}
 
 Unstable :math:`( - 0.465 \leq \zeta < 0)`
 
@@ -2238,7 +2241,7 @@ Very unstable :math:`(\zeta < - 0.465)`
 .. math::
    :label: eq-0217
 
-   q_{atm} - q_{s} = \frac{q_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{w}L}{z_{0w}} - \psi_{w}\left( \zeta_{w} \right) \right\rbrack + 0.8\left\lbrack \left( - \zeta_{w} \right)^{\frac{- 1}{3}} - ( - \zeta)^{\frac{- 1}{3}} \right\rbrack + \psi_{w}\left( \frac{z_{0w}}{L} \right) \right\}
+   q_{atm} - q_{s} = \frac{q_{*}}{k}\left\{ \left\lbrack \ln\frac{\zeta_{w}L}{z_{0w}} - \psi_{w}\left( \zeta_{w} \right) \right\rbrack + 0.8\left\lbrack \left( - \zeta_{w} \right)^{- 1/3} - ( - \zeta)^{- 1/3} \right\rbrack + \psi_{w}\left( \frac{z_{0w}}{L} \right) \right\}
 
 Unstable :math:`( - 0.465 \leq \zeta < 0)`
 
@@ -2282,7 +2285,7 @@ is related to :math:`\zeta` (:ref:`Arya 2001 <arya2001>`) as
 
    R_{iB} = \zeta\left\lbrack \ln\left( \frac{z_{atm,h} - d}{z_{0h}} \right) - \psi_{h}(\zeta) \right\rbrack\left\lbrack \ln\left( \frac{z_{atm,m} - d}{z_{0m}} \right) - \psi_{m}(\zeta) \right\rbrack^{- 2}
 
-Using :math:`\varphi_{h} = \varphi_{m}^{2} = (1 - 16\zeta)^{- \frac{1}{2}}` for unstable conditions and :math:`\varphi_{h} = \varphi_{m} = 1 + 5\zeta` for stable conditions to determine :math:`\psi_{m}(\zeta)` and :math:`\psi_{h}(\zeta)`, the inverse relationship :math:`\zeta = f\left( R_{iB} \right)` can be solved to obtain a first guess for :math:`\zeta` and thus :math:`L` from
+Using :math:`\phi_{h} = \phi_{m}^{2} = (1 - 16\zeta)^{- 1/2}` for unstable conditions and :math:`\phi_{h} = \phi_{m} = 1 + 5\zeta` for stable conditions to determine :math:`\psi_{m}(\zeta)` and :math:`\psi_{h}(\zeta)`, the inverse relationship :math:`\zeta = f\left( R_{iB} \right)` can be solved to obtain a first guess for :math:`\zeta` and thus :math:`L` from
 
 
 
@@ -2290,8 +2293,8 @@ Using :math:`\varphi_{h} = \varphi_{m}^{2} = (1 - 16\zeta)^{- \frac{1}{2}}` for 
    :label: eq-0046
 
    \zeta = \begin{cases}
-   \dfrac{R_{iB}\ln\left( \frac{z_{atm,m} - d}{z_{0m}} \right)}{1 - 5\min\left( R_{iB},0.19 \right)}, \ 0.01 \leq \zeta \leq 2 & \text{for }R_{iB} \geq 0\ (\text{neutral or stable}) \\
-   R_{iB}\ln\left( \frac{z_{atm,m} - d}{z_{0m}} \right), \ - 100 \leq \zeta \leq - 0.01 & \text{for }R_{iB} < 0\ (\text{unstable})
+   \dfrac{R_{iB}\ln\left( \frac{z_{atm,m} - d}{z_{0m}} \right)}{1 - 5\min\left( R_{iB},0.19 \right)} & 0.01 \leq \zeta \leq 2 & \text{for }R_{iB} \geq 0\ (\text{neutral or stable}) \\
+   R_{iB}\ln\left( \frac{z_{atm,m} - d}{z_{0m}} \right) & - 100 \leq \zeta \leq - 0.01 & \text{for }R_{iB} < 0\ (\text{unstable})
    \end{cases}
 
 Upon iteration, the following is used to determine :math:`\zeta` and thus :math:`L`
@@ -2301,7 +2304,15 @@ Upon iteration, the following is used to determine :math:`\zeta` and thus :math:
 
    \zeta = \frac{\left( z_{atm,m} - d \right)kg\theta_{v*}}{u_{*}^{2}\overline{\theta_{v,atm}}}
 
-where :math:`0.01 \leq \zeta \leq 2 \text{for }\zeta \geq 0\ (\text{neutral or stable})` and :math:`-100 \leq \zeta \leq -0.01 \text{for }\zeta < 0\ (\text{unstable})`.
+where 
+
+.. math::
+   :label: eq-0224a
+   
+   \begin{aligned}
+   & 0.01 \leq \zeta \leq 2 && \text{ for }\zeta \geq 0\ (\text{neutral or stable}) \\
+   & -100 \leq \zeta \leq -0.01 && \text{ for }\zeta < 0\ (\text{unstable}).
+   \end{aligned}
 
 
 The momentum, sensible heat, and water vapor fluxes between the surface and the atmosphere can also be written in the form
@@ -2354,9 +2365,9 @@ where :math:`H` is the canyon (roof) height (m) (:numref:`table-input-data`), :m
 .. math::
    :label: eq-0230
 
-   \lambda_{p} = \frac{\frac{H}{W}}{\frac{H}{W} + 1}
+   \lambda_{p} = \frac{H/W}{H/W + 1}
 
-where :math:`\frac{H}{W}` is the height to width ratio of the urban canyon (:numref:`table-input-data`).
+where :math:`H/W` is the height to width ratio of the urban canyon (:numref:`table-input-data`).
 
 The canopy roughness length :math:`z_{0m,canopy}` (m) for momentum is
 
@@ -2374,7 +2385,7 @@ where :math:`B = 1` is a correction to the drag coefficient to account for varia
 
 where :math:`\frac{B_{S}}{B_{L}}` is the building shortside to longside ratio (here set equal to :math:`\lambda_{P}`).
 
-Several checks are made to ensure that the derived aerodynamic parameters are consistent with the canyon structure and atmospheric forcing. First, the canyon height :math:`H` minus the canopy displacement height :math:`d_{canopy}` must be greater than the canopy roughness length :math:`z_{0m,canopy}`. Second, the atmospheric wind forcing height :math:`z_{atm,m}` (:numref:`table-atm-input`) minus the canopy displacement height :math:`d_{canopy}` must be greater than the canopy roughness length\ :math:`z_{0m,canopy}`. Note that :math:`z_{0m,canopy} = z_{0h,canopy} = z_{0w,canopy}` and :math:`z_{atm} = z_{atm}^{'} + z_{0,canopy} + z_{d,canopy}` (:numref:`table-atm-input`) where :math:`z_{atm}^{'}` is the reference height from the atmospheric model.
+Several checks are made to ensure that the derived aerodynamic parameters are consistent with the canyon structure and atmospheric forcing. First, the canyon height :math:`H` minus the canopy displacement height :math:`d_{canopy}` must be greater than the canopy roughness length :math:`z_{0m,canopy}`. Second, the atmospheric wind forcing height :math:`z_{atm,m}` (:numref:`table-atm-input`) minus the canopy displacement height :math:`d_{canopy}` must be greater than the canopy roughness length :math:`z_{0m,canopy}`. Note that :math:`z_{0m,canopy} = z_{0h,canopy} = z_{0w,canopy}` and :math:`z_{atm} = z_{atm}^{'} + z_{0,canopy} + z_{d,canopy}` (:numref:`table-atm-input`) where :math:`z_{atm}^{'}` is the reference height from the atmospheric model.
 
 .. _sec-wind-speed-in-the-urban-canyon:
 
@@ -2388,28 +2399,28 @@ Following :ref:`Masson (2000) <masson2000>` and :ref:`Lemonsu et al. (2004) <lem
 
    U_{ac} = \sqrt{{U_{can}}^{2} + {W_{can}}^{2}}
 
-To calculate the horizontal wind speed in the canyon :math:`U_{can}` (m s\ :sup:`-1`), a horizontal wind speed at the top of the canyon is derived by assuming a logarithmic wind profile from the atmospheric reference height to the canyon top. The wind is then extrapolated to a height inside the canyon using an exponential profile. For skimming flow (:math:`\frac{H}{W} \geq 1`) (:ref:`Oke 1987 <oke1987>`), a zero :math:`U_{can}` is assumed when the mean flow is perpendicular to the canyon orientation. After integration over 360° (to account for all street orientations),
+To calculate the horizontal wind speed in the canyon :math:`U_{can}` (m s\ :sup:`-1`), a horizontal wind speed at the top of the canyon is derived by assuming a logarithmic wind profile from the atmospheric reference height to the canyon top. The wind is then extrapolated to a height inside the canyon using an exponential profile. For skimming flow (:math:`H/W \geq 1`) (:ref:`Oke 1987 <oke1987>`), a zero :math:`U_{can}` is assumed when the mean flow is perpendicular to the canyon orientation. After integration over 360° (to account for all street orientations),
 
 .. math::
    :label: eq-0234
 
    U_{can} = V_{r}\frac{2}{\pi}\frac{\ln\left( \frac{H - d_{canopy}}{z_{0m,canopy}} \right)}{\ln\left( \frac{z_{atm,m} - d_{canopy}}{z_{0m,canopy}} \right)}\exp\left\lbrack - 0.5\left( \frac{H}{W} \right)\left( 1 - \frac{H_{w}}{H} \right) \right\rbrack
 
-where :math:`H_{w}` is the height at which the wind speed is estimated (:numref:`table-input-data`). For isolated roughness flow (:math:`\frac{H}{W < \text{0.5}}`), the wind speed in the canyon is assumed to be independent of the orientation of the mean atmospheric flow above the canyon level,
+where :math:`H_{w}` is the height at which the wind speed is estimated (:numref:`table-input-data`). For isolated roughness flow (:math:`H/W < \text{0.5}`), the wind speed in the canyon is assumed to be independent of the orientation of the mean atmospheric flow above the canyon level,
 
 .. math::
    :label: eq-0235
 
    U_{can} = V_{r}\frac{\ln\left( \frac{H - d_{canopy}}{z_{0m,canopy}} \right)}{\ln\left( \frac{z_{atm,m} - d_{canopy}}{z_{0m,canopy}} \right)}\exp\left( - 0.5\left( \frac{H}{W} \right)\left( 1 - \frac{H_{w}}{H} \right) \right)
 
-For wake interference flow (:math:`\frac{0.5 \leq H}{W < \text{1.0}}`),
+For wake interference flow (:math:`0.5 \leq H/W < \text{1.0}`),
 
 
 
 .. math::
    :label: eq-0048
 
-   U_{can} = V_{r}\left\lbrack 1 + 2\left( \frac{2}{\pi} - 1 \right)\left( \frac{H}{W} - \frac{1}{2} \right) \right\rbrack\frac{\ln\left( \frac{H - d_{canopy}}{z_{0m,canopy}} \right)}{\ln\left( \frac{z_{atm,m} - d_{canopy}}{z_{0m,canopy}} \right)}
+   U_{can} = V_{r}\left\lbrack 1 + 2\left( \frac{2}{\pi} - 1 \right)\left( \frac{H}{W} - \frac{1}{2} \right) \right\rbrack\frac{\ln\left( \frac{H - d_{canopy}}{z_{0m,canopy}} \right)}{\ln\left( \frac{z_{atm,m} - d_{canopy}}{z_{0m,canopy}} \right)} \\
    \times \exp\left( - 0.5\left( \frac{H}{W} \right)\left( 1 - \frac{H_{w}}{H} \right) \right)
 
 
@@ -2429,7 +2440,7 @@ Iterative Solution for Urban Canopy Air Temperature and Humidity
 
 Because of the interdependence between fluxes, aerodynamic resistances, and canyon air temperature and humidity, an iterative solution for the UCL air is devised.
 
-An initial guess for the wind speed :math:`V_{a}` (equation :eq:`eq-0204` is obtained assuming an initial convective velocity :math:`U_{c} = 0` m s\ :sup:`-1` for stable conditions and :math:`U_{c} = 0.5` for unstable conditions. Stable conditions (:math:`\theta_{v,atm} - \theta_{v,s} \geq 0`) and unstable conditions (:math:`\theta_{v,atm} - \theta_{v,s} < 0`) are evaluated from the difference in virtual potential air temperature between the reference height and the surface where
+An initial guess for the wind speed :math:`V_{a}` (equation :eq:`eq-0204`) is obtained assuming an initial convective velocity :math:`U_{c} = 0` m s\ :sup:`-1` for stable conditions and :math:`U_{c} = 0.5` for unstable conditions. Stable conditions (:math:`\theta_{v,atm} - \theta_{v,s} \geq 0`) and unstable conditions (:math:`\theta_{v,atm} - \theta_{v,s} < 0`) are evaluated from the difference in virtual potential air temperature between the reference height and the surface where
 
 .. math::
    :label: eq-0237
@@ -2507,7 +2518,7 @@ The UCL air temperature and specific humidity are determined by solving the foll
    &\quad \left\lbrack f_{prvrd}H_{prvrd} + \left( 1 - f_{prvrd} \right)H_{imprvrd} + \frac{H}{W}H_{sunwall} + \frac{H}{W}H_{shdwall} \right\rbrack
    \end{split}
 
-where :math:`H` is sensible heat flux (W m\ :sup:`-2`) and :math:`T_{g}` is the surface temperature of each urban surface. The term :math:`W_{roof}` is the relative contribution of roof fluxes to the total urban landunit flux (:numref:`table-input-data`). The term :math:`1 - W_{roof}` is then the relative contribution of the canyon to the total urban landunit flux. The term :math:`f_{prvrd}` is the fraction of road that is pervious (:numref:`table-input-data`) and the term :math:`1 - f_{prvrd}` is the fraction of the road that is impervious. Note that the factor :math:`\frac{H}{W}` for the sunwall and shadewall converts the flux from watts per meter squared of surface area to watts per meter squared of ground area.
+where :math:`H` is sensible heat flux (W m\ :sup:`-2`) and :math:`T_{g}` is the surface temperature of each urban surface. The term :math:`W_{roof}` is the relative contribution of roof fluxes to the total urban landunit flux (:numref:`table-input-data`). The term :math:`1 - W_{roof}` is then the relative contribution of the canyon to the total urban landunit flux. The term :math:`f_{prvrd}` is the fraction of road that is pervious (:numref:`table-input-data`) and the term :math:`1 - f_{prvrd}` is the fraction of the road that is impervious. Note that the factor :math:`H/W` for the sunwall and shadewall converts the flux from watts per meter squared of surface area to watts per meter squared of ground area.
 
 In :ref:`Oleson et al. (2008b) <olesonetal2008b>`, an additional heat flux :math:`H_{wasteheat}`, the sensible heat flux from waste heat generated by space heating and air conditioning, was included in Equations :eq:`eq-0523`-:eq:`eq-0240` *.* However, if this flux is large enough, the numerical solution may become unstable because the canopy air has no heat capacity and the heat capacities of the roofs and walls are relatively small. Instead, this heat flux is added to the net heat flux for the canyon floor (:numref:`sec-numerical-solution`).
 
@@ -2525,7 +2536,7 @@ Equation :eq:`eq-0240` can be solved for the UCL air temperature as
 
 
 
-where :math:`c_{a}^{h}` is the sensible heat conductance from the UCL to the atmosphere (:math:`\frac{1}{r_{ah}}`), and :math:`c_{roof}`, :math:`c_{prvrd}`, :math:`c_{imprvrd}`, :math:`c_{sunwall}`, and :math:`c_{shdwall}` are the weighted heat conductances from urban surfaces to UCL air [:math:`\frac{W_{roof}}{r_{s,roof}}`, :math:`\frac{W_{prvrd}}{r_{s,prvrd}}`, :math:`\frac{W_{imprvrd}}{r_{s,imprvrd}}`, :math:`\frac{W_{sunwall}}{r_{s,sunwall}}`, :math:`\frac{W_{shawall}}{r_{s,shawall}}`, respectively, where :math:`W_{prvrd} = \left( 1 - W_{roof} \right)f_{prvrd}`, :math:`W_{imprvrd} = \left( 1 - W_{roof} \right)\left( 1 - f_{prvrd} \right)`, :math:`W_{sunwall} = \left( 1 - W_{roof} \right)\left( \frac{H}{W} \right)`, and :math:`W_{shdwall} = \left( 1 - W_{roof} \right)\left( \frac{H}{W} \right)`].
+where :math:`c_{a}^{h}` is the sensible heat conductance from the UCL to the atmosphere (:math:`1/r_{ah}`), and :math:`c_{roof}`, :math:`c_{prvrd}`, :math:`c_{imprvrd}`, :math:`c_{sunwall}`, and :math:`c_{shdwall}` are the weighted heat conductances from urban surfaces to UCL air [:math:`W_{roof}/r_{s,roof}`, :math:`W_{prvrd}/r_{s,prvrd}`, :math:`W_{imprvrd}/r_{s,imprvrd}`, :math:`W_{sunwall}/r_{s,sunwall}`, :math:`W_{shawall}/r_{s,shawall}`, respectively, where :math:`W_{prvrd} = \left( 1 - W_{roof} \right)f_{prvrd}`, :math:`W_{imprvrd} = \left( 1 - W_{roof} \right)\left( 1 - f_{prvrd} \right)`, :math:`W_{sunwall} = \left( 1 - W_{roof} \right)\left( H/W \right)`, and :math:`W_{shdwall} = \left( 1 - W_{roof} \right)\left( H/W \right)`].
 
 Similarly, the system of equations for the UCL air specific humidity, :math:`q_{ac}`, is
 
@@ -2576,13 +2587,13 @@ In the absence of snow,
 .. math::
    :label: eq-0242
 
-   f_{wet} = \left( \frac{w_{liq,snl + 1} + w_{ice,snl + 1}}{w_{pond,\max}}()^{\frac{2}{3}} \right)
+   f_{wet} = \left( \frac{w_{liq,snl + 1} + w_{ice,snl + 1}}{w_{pond,\max}} \right)^{2/3} \leq 1
 
 where :math:`w_{liq,snl + 1}` and :math:`w_{ice,snl + 1}` are the mass of ice and liquid water (kg m\ :sup:`-2`) stored on top of the urban surface and :math:`w_{pond,\max}` is the maximum amount of water that the surface can hold (:numref:`sec-hydrology`). This latter formulation is analogous to the treatment of the wetted fraction of the vegetated canopy in CLM (:ref:`Oleson et al. 2004 <Olesonetal2004>`).
 
 In equations :eq:`eq-0528` and :eq:`eq-0530`, the specific humidity of the roof and the impervious road surfaces, :math:`q_{g,roof}` and :math:`q_{g,imprvrd}`, is set to the saturated specific humidity evaluated at their respective surface temperatures, :math:`q_{sat}^{T_{g,roof}}` and :math:`q_{sat}^{T_{g,imprvrd}}` (:numref:`sec-saturation-specific-humidity`).
 
-As noted in :numref:`sec-atmospheric-coupling-and-model-structure`, a simplified bulk parameterization approach is used to represent evaporation from the pervious surface. The pervious road specific humidity, :math:`q_{g,prvrd}`, is evaluated as a function of the wetness of the soil column. This allows all of the soil moisture to potentially be available for evaporation. The specific humidity is
+As noted in :numref:`sec-overview_history`, a simplified bulk parameterization approach is used to represent evaporation from the pervious surface. The pervious road specific humidity, :math:`q_{g,prvrd}`, is evaluated as a function of the wetness of the soil column. This allows all of the soil moisture to potentially be available for evaporation. The specific humidity is
 
 .. math::
    :label: eq-0533
@@ -2611,8 +2622,8 @@ where :math:`w_{i}` is a soil wetness factor for layer :math:`i`, and :math:`r_{
    :label: eq-0053
 
    w_{i} = \left\{ \begin{aligned}
-   & \frac{\theta_{liq,i} - \theta_{dry,i}}{\theta_{opt,i} - \theta_{dry,i}} \text{for }T_{i} \geq T_{f} \\
-   & 0 \text{for }T_{i} < T_{f}
+   & \frac{\theta_{liq,i} - \theta_{dry,i}}{\theta_{opt,i} - \theta_{dry,i}} && \text{for }T_{i} \geq T_{f} \\
+   & 0 && \text{for }T_{i} < T_{f}
    \end{aligned} \right\}
 
 
@@ -2622,7 +2633,7 @@ where :math:`\theta_{liq,i} - \theta_{dry,i} \geq 0` and
 .. math::
    :label: eq-0245
 
-   r_{i} = 0.1 \text{for }i = 1,\ldots,N_{levsoi}
+   r_{i} = 0.1 \quad \text{for }i = 1,\ldots,N_{levsoi}
 
 The term :math:`\theta_{dry}` is the volumetric water content at which evapotranspiration ceases and :math:`\theta_{opt}` is the optimal water content
 
@@ -2643,7 +2654,7 @@ where :math:`\theta_{sat,i}` is the water content at saturation (i.e., porosity)
 
    \theta_{liq,i} = \frac{w_{liq,i}}{\Delta z_{i}\rho_{liq}} \leq \theta_{sat,i} - \theta_{ice,i}
 
-where :math:`w_{liq,i}` is the mass of liquid water (kg m\ :sup:`-2`), :math:`\Delta z_{i}` is the layer thickness, :math:`\rho_{liq}` is the density of liquid water (kg m\ :sup:`-3`) (:numref:`table-physical-constants`), and :math:`\theta_{ice,i}` is the volumetric ice content
+where :math:`w_{liq,i}` is the mass of liquid water (kg m\ :sup:`-2`), :math:`\Delta z_{i}` is the layer thickness (m), :math:`\rho_{liq}` is the density of liquid water (kg m\ :sup:`-3`) (:numref:`table-physical-constants`), and :math:`\theta_{ice,i}` is the volumetric ice content
 
 .. math::
    :label: eq-0249
@@ -2659,7 +2670,7 @@ The UCL specific humidity is then
 
    q_{ac} = \frac{c_{a}^{w}q_{atm} + c_{roof}f_{wet,roof}q_{g,roof} + c_{prvrd}q_{g,prvrd} + c_{imprvrd}f_{wet,imprvrd}q_{g,imprvrd}}{c_{a}^{w} + f_{wet,roof}c_{roof} + c_{prvrd} + f_{wet,imprvrd}c_{imprvrd}}
 
-where :math:`c_{a}^{w}` is the latent heat conductance from the UCL air to the atmosphere (:math:`\frac{1}{r_{aw}}`), and :math:`c_{roof}`, :math:`c_{prvrd}`, and :math:`c_{imprvrd}` are the weighted heat conductances from urban surfaces to UCL air [:math:`\frac{W_{roof}}{r_{s,roof}}`, :math:`\frac{W_{prvrd}}{r_{s,prvrd}}`, :math:`\frac{W_{imprvrd}}{r_{s,imprvrd}}`, respectively, where :math:`W_{prvrd} = \left( 1 - W_{roof} \right)f_{prvrd}`, :math:`W_{imprvrd} = \left( 1 - W_{roof} \right)\left( 1 - f_{prvrd} \right)`].
+where :math:`c_{a}^{w}` is the latent heat conductance from the UCL air to the atmosphere (:math:`1/r_{aw}`), and :math:`c_{roof}`, :math:`c_{prvrd}`, and :math:`c_{imprvrd}` are the weighted heat conductances from urban surfaces to UCL air [:math:`W_{roof}/r_{s,roof}`, :math:`W_{prvrd}/r_{s,prvrd}`, :math:`W_{imprvrd}/r_{s,imprvrd}`, respectively, where :math:`W_{prvrd} = \left( 1 - W_{roof} \right)f_{prvrd}`, :math:`W_{imprvrd} = \left( 1 - W_{roof} \right)\left( 1 - f_{prvrd} \right)`].
 
 The stability is then updated using the new UCL air temperature and specific humidity as follows. The potential temperature, specific humidity, and virtual potential temperature scales, :math:`\theta_{*}`, :math:`q_{*}`, and :math:`\theta_{v*}`, are reevaluated using equations :eq:`eq-0213`-:eq:`eq-0220` and :eq:`eq-0197`. The wind speed including the convective velocity is reevaluated using equations :eq:`eq-0204` and :eq:`eq-0041`-:eq:`eq-0522`. The Monin-Obukhov length is updated from equation :eq:`eq-0224`. This sequence of calculations is repeated for a total of three times beginning with the calculation of the friction velocity :math:`u_{*}` (equations :eq:`eq-0208`-:eq:`eq-0211`).
 
@@ -2675,8 +2686,10 @@ The sensible and latent heat fluxes and momentum flux from urban surfaces are th
 .. math::
    :label: eq-0054
 
-   E_{g,prvrd} = E_{prvrd} \text{for }q_{s} - q_{g,\mspace{6mu} prvrd} > 0\text{ or }f_{sno} > 0\text{ or }\alpha_{soi} = 0
-   E_{prvrd}^{et} = E_{prvrd} \text{otherwise}
+   \begin{aligned}
+   & E_{g,prvrd} = E_{prvrd} && \text{for }q_{s} - q_{g,\mspace{6mu} prvrd} > 0\text{ or }f_{sno} > 0\text{ or }\alpha_{soi} = 0 \\
+   & E_{prvrd}^{et} = E_{prvrd} && \text{otherwise}
+   \end{aligned}
 
 
 
@@ -2743,7 +2756,7 @@ The 2-m air temperature diagnostic is set equal to the UCL air temperature :math
 
 where :math:`q_{sat}^{T_{ac}}` is the saturated specific humidity at UCL air temperature :math:`T_{ac}` (:numref:`sec-saturation-specific-humidity`).
 
-The sensible heat and water vapor fluxes are based on the urban surface temperature from the previous time step, :math:`T_{g}^{n}`, and are used as the surface forcing for the solution of the soil temperature equations (:numref:`sec-roof-wall-road-and-snow-temperatures`). This solution yields a new surface temperature :math:`T_{g}^{n + 1}`. The sensible heat and water vapor fluxes are updated to :math:`H_{g}^{'}` and :math:`E_{g}^{'}`\ for the new temperature as
+The sensible heat and water vapor fluxes are based on the urban surface temperature from the previous time step, :math:`T_{g}^{n}`, and are used as the surface forcing for the solution of the soil temperature equations (:numref:`sec-roof-wall-road-and-snow-temperatures`). This solution yields a new surface temperature :math:`T_{g}^{n + 1}`. The sensible heat and water vapor fluxes are updated to :math:`H_{g}^{'}` and :math:`E_{g}^{'}` for the new temperature as
 
 .. math::
    :label: eq-0538
@@ -2781,22 +2794,22 @@ The water vapor flux :math:`E_{g}^{''}` is partitioned into evaporation of liqui
 .. math::
    :label: eq-0260
 
-   q_{seva} = \max\left( E_{g}^{''}\frac{w_{liq,snl + 1}}{w_{ice,\mspace{6mu} snl + 1} + w_{liq,snl + 1}},0 \right) E_{g}^{''} \geq 0,w_{ice,snl + 1} + w_{liq,snl + 1} > 0
+   q_{seva} = \max\left( E_{g}^{''}\frac{w_{liq,snl + 1}}{w_{ice,\mspace{6mu} snl + 1} + w_{liq,snl + 1}},0 \right) \quad \text{ for } E_{g}^{''} \geq 0 , w_{ice,snl + 1} + w_{liq,snl + 1} > 0
 
 .. math::
    :label: eq-0261
 
-   q_{subl} = E_{g}^{''} - q_{seva} E_{g}^{''} \geq 0
+   q_{subl} = E_{g}^{''} - q_{seva} \quad E_{g}^{''} \geq 0
 
 .. math::
    :label: eq-0262
 
-   q_{sdew} = \left| E_{g}^{''} \right| E_{g}^{''} < 0\text{ and }T_{g} \geq T_{f}
+   q_{sdew} = \left| E_{g}^{''} \right| \quad E_{g}^{''} < 0\text{ and }T_{g} \geq T_{f}
 
 .. math::
    :label: eq-0263
 
-   q_{frost} = \left| E_{g}^{''} \right| E_{g}^{''} < 0\text{ and }T_{g} < T_{f}
+   q_{frost} = \left| E_{g}^{''} \right| \quad E_{g}^{''} < 0\text{ and }T_{g} < T_{f}
 
 The loss or gain in snow mass due to :math:`q_{seva}`, :math:`q_{subl}`, :math:`q_{sdew}`, and :math:`q_{frost}` on a snow surface are accounted for during the snow hydrology calculations (:numref:`sec-snow`). The loss of surface water from non-snow surfaces due to :math:`q_{seva}` is accounted for in the calculation of infiltration (:numref:`sec-surface-runoff-and-infiltration`), while losses or gains due to :math:`q_{subl}`, :math:`q_{sdew}`, and :math:`q_{frost}` from non-snow surfaces are accounted for following sub-surface drainage calculations (:numref:`sec-groundwater-soil-water-interactions-for`).
 
@@ -2822,8 +2835,8 @@ When converting water vapor flux to an energy flux, the term :math:`\lambda` is 
    :label: eq-0055
 
    \lambda = \left\{ \begin{aligned}
-   & \lambda_{sub} \text{if }w_{liq,snl + 1} = 0\text{ and }w_{ice,snl + 1} > 0 \\
-   & \lambda_{vap} \text{otherwise}
+   & \lambda_{sub} && \text{if }w_{liq,snl + 1} = 0\text{ and }w_{ice,snl + 1} > 0 \\
+   & \lambda_{vap} && \text{otherwise}
    \end{aligned} \right\}
 
 
